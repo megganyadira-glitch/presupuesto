@@ -6,45 +6,29 @@
 <meta name="theme-color" content="#0d9488" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Presupuesto 2027" />
-<title>Mi Presupuesto 2027</title>
+<meta name="apple-mobile-web-app-title" content="Presupuesto HN" />
+<title>Mi Presupuesto 2027 - Honduras</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icono-192.png">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#f0fdfa;
-    --surface:#ffffff;
-    --surface2:#ecfeff;
-    --border:#cceef0;
-    --text:#134e4a;
-    --muted:#5a8a86;
-    --primary:#0d9488;
-    --primary-dark:#0f766e;
-    --accent:#0284c7;
-    --green:#10b981;
-    --red:#fb7185;
-    --yellow:#f59e0b;
+    --bg:#f0fdfa; --surface:#ffffff; --surface2:#ecfeff; --border:#cceef0;
+    --text:#134e4a; --muted:#5a8a86; --primary:#0d9488; --primary-dark:#0f766e;
+    --accent:#0284c7; --green:#10b981; --red:#fb7185; --yellow:#f59e0b;
+    --purple:#8b5cf6;
   }
   html,body{height:100%}
   body{
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;
     background:linear-gradient(135deg,#ccfbf1 0%,#bae6fd 100%);
-    background-attachment:fixed;
-    color:var(--text);
-    min-height:100vh;
-    padding:16px 12px 90px;
-    -webkit-font-smoothing:antialiased;
+    background-attachment:fixed; color:var(--text); min-height:100vh;
+    padding:16px 12px 90px; -webkit-font-smoothing:antialiased;
     padding-bottom:calc(90px + env(safe-area-inset-bottom));
   }
   .app{max-width:1100px;margin:0 auto}
 
-  /* TOPBAR */
-  .topbar{
-    display:flex;flex-wrap:wrap;gap:12px;
-    align-items:center;justify-content:space-between;
-    margin-bottom:16px;
-  }
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
   .brand{display:flex;align-items:center;gap:12px}
   .logo{
     width:48px;height:48px;border-radius:14px;
@@ -64,7 +48,6 @@
   .tools select:hover,.btn-ghost:hover{border-color:var(--primary);background:var(--surface2)}
   .btn-ghost.danger:hover{border-color:var(--red);color:var(--red)}
 
-  /* TABS */
   .tabs{
     display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;
     margin-bottom:16px;padding-bottom:4px;
@@ -95,7 +78,6 @@
   }
   .card h3{font-size:14px;font-weight:800;margin-bottom:14px;letter-spacing:.2px}
 
-  /* STATS */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
   .stat{
     background:var(--surface);border:1px solid var(--border);
@@ -108,10 +90,9 @@
   .stat.yellow::before{background:var(--yellow)}
   .stat.blue::before{background:var(--accent)}
   .stat .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
-  .stat .value{font-size:20px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+  .stat .value{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
   .stat .hint{font-size:11px;color:var(--muted);margin-top:4px}
 
-  /* CHART */
   .grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
   @media(max-width:760px){.grid-2{grid-template-columns:1fr}}
   .chart{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:10px}
@@ -122,22 +103,17 @@
   .bar.exp{background:linear-gradient(180deg,var(--red),#e11d48)}
   .chart-label{font-size:9px;color:var(--muted);font-weight:700}
 
-  /* DONUT */
   .donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
   .donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
-  .donut-hole{
-    width:98px;height:98px;border-radius:50%;background:var(--surface);
-    display:grid;place-items:center;text-align:center;line-height:1.2;
-  }
-  .donut-hole span{font-size:14px;font-weight:800}
+  .donut-hole{width:98px;height:98px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;line-height:1.2}
+  .donut-hole span{font-size:13px;font-weight:800}
   .donut-hole small{font-size:9px;color:var(--muted);display:block}
   .legend{display:flex;flex-direction:column;gap:7px;font-size:12px;min-width:130px}
   .legend-item{display:flex;align-items:center;gap:7px}
   .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
   .legend-item .val{margin-left:auto;color:var(--muted);font-weight:700;font-size:11px}
 
-  /* FORMS */
-  .form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;align-items:center}
+  .form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr auto;gap:8px;align-items:center}
   @media(max-width:900px){.form-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:520px){.form-grid{grid-template-columns:1fr}}
   input,select,textarea{
@@ -145,8 +121,9 @@
     color:var(--text);border-radius:10px;padding:11px 12px;
     font-size:14px;font-family:inherit;width:100%;outline:none;transition:.18s;
   }
-  input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.15)}
-  input::placeholder{color:#7aa9a5}
+  input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.15)}
+  input::placeholder,textarea::placeholder{color:#7aa9a5}
+  textarea{resize:vertical;min-height:70px;font-size:13px}
   .btn-primary{
     background:linear-gradient(135deg,var(--primary),var(--accent));
     border:none;color:#fff;padding:11px 18px;border-radius:10px;
@@ -157,7 +134,6 @@
   .btn-primary:active{transform:translateY(0)}
   .hidden{display:none !important}
 
-  /* ITEMS */
   .item{
     display:flex;align-items:center;gap:10px;
     padding:12px;background:var(--surface2);
@@ -165,10 +141,7 @@
     transition:.18s;
   }
   .item:hover{border-color:var(--primary)}
-  .item .icon{
-    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
-    font-size:15px;flex-shrink:0;
-  }
+  .item .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex-shrink:0}
   .item .name{font-weight:700;font-size:13px}
   .item .meta{font-size:11px;color:var(--muted);margin-top:2px}
   .item .amount{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
@@ -182,7 +155,6 @@
 
   .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 10px;font-style:italic}
 
-  /* GOALS */
   .goals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
   .goal{
     background:var(--surface);border:1px solid var(--border);
@@ -205,7 +177,6 @@
   .aportar:hover{background:rgba(16,185,129,.25)}
   .goal-note{font-size:11px;color:var(--primary);margin-top:10px;font-weight:600}
 
-  /* REMINDERS */
   .reminder{
     display:flex;align-items:center;gap:10px;
     padding:12px;background:var(--surface2);
@@ -213,18 +184,12 @@
     border-left:4px solid var(--accent);
   }
   .reminder.past{border-left-color:var(--muted);opacity:.7}
-  .reminder.done{border-left-color:var(--green);background:rgba(16,185,129,.06)}
-  .reminder .icon{
-    width:36px;height:36px;border-radius:10px;
-    background:rgba(2,132,199,.12);display:grid;place-items:center;
-    font-size:15px;flex-shrink:0;
-  }
+  .reminder .icon{width:36px;height:36px;border-radius:10px;background:rgba(2,132,199,.12);display:grid;place-items:center;font-size:15px;flex-shrink:0}
   .reminder .name{font-weight:700;font-size:13px}
   .reminder .meta{font-size:11px;color:var(--muted);margin-top:2px}
   .reminder .amount{margin-left:auto;font-weight:800;font-size:13px;text-align:right}
   .reminder .amount small{display:block;font-size:10px;color:var(--muted);font-weight:500}
 
-  /* NOTIFICATION BANNER */
   .notif-banner{
     background:linear-gradient(135deg,var(--primary),var(--accent));
     color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;
@@ -236,15 +201,138 @@
     padding:8px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;
     font-family:inherit;white-space:nowrap;
   }
-  .notif-banner button:hover{background:rgba(255,255,255,.35)}
 
-  /* TABLE */
-  table{width:100%;border-collapse:collapse;font-size:12px}
-  th{
-    text-align:left;padding:9px 8px;color:var(--muted);
-    font-size:10px;text-transform:uppercase;letter-spacing:.5px;
-    border-bottom:1px solid var(--border);font-weight:700;
+  .tip{
+    display:flex;gap:12px;padding:14px;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;margin-bottom:10px;border-left:4px solid var(--accent);
+    box-shadow:0 2px 8px rgba(13,148,136,.05);
   }
+  .tip.success{border-left-color:var(--green);background:rgba(16,185,129,.04)}
+  .tip.warning{border-left-color:var(--yellow);background:rgba(245,158,11,.04)}
+  .tip.danger{border-left-color:var(--red);background:rgba(251,113,133,.04)}
+  .tip.info{border-left-color:var(--accent)}
+  .tip .icon{font-size:22px;flex-shrink:0;line-height:1.2}
+  .tip .title{font-weight:800;font-size:13px;margin-bottom:4px}
+  .tip .text{font-size:12px;color:var(--muted);line-height:1.5}
+
+  .store-section{margin-bottom:16px}
+  .store-section h4{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .store{
+    display:flex;gap:12px;padding:12px;
+    background:var(--surface2);border:1px solid var(--border);
+    border-radius:12px;margin-bottom:8px;
+  }
+  .store .icon{width:36px;height:36px;border-radius:10px;background:rgba(13,148,136,.12);display:grid;place-items:center;font-size:16px;flex-shrink:0}
+  .store .name{font-weight:800;font-size:13px;margin-bottom:3px}
+  .store .tip-text{font-size:11px;color:var(--muted);line-height:1.45}
+
+  /* ===== PLANNER ===== */
+  .planner-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+  .planner-head h3{font-size:15px;font-weight:800;margin:0;flex:1;text-align:center}
+  .planner-head button{
+    background:var(--surface2);border:1px solid var(--border);color:var(--text);
+    width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:14px;
+    transition:.18s;font-family:inherit;flex-shrink:0;
+  }
+  .planner-head button:hover{border-color:var(--primary);background:var(--surface)}
+  .planner-head .today-btn{
+    width:auto;padding:0 14px;font-size:12px;font-weight:700;
+  }
+  .planner-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+  .planner-weekdays div{
+    text-align:center;font-size:10px;color:var(--muted);
+    font-weight:800;padding:4px 0;text-transform:uppercase;letter-spacing:.3px;
+  }
+  .planner-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .planner-cell{
+    aspect-ratio:1;min-height:48px;
+    background:var(--surface2);border:1px solid var(--border);
+    border-radius:8px;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-start;padding:4px 2px;
+    cursor:pointer;transition:.18s;position:relative;overflow:hidden;
+  }
+  .planner-cell:hover{border-color:var(--primary)}
+  .planner-cell.other{opacity:.35}
+  .planner-cell.today{background:rgba(13,148,136,.12);border-color:var(--primary)}
+  .planner-cell.selected{
+    background:rgba(2,132,199,.15);border-color:var(--accent);
+    box-shadow:0 0 0 2px var(--accent);
+  }
+  .planner-cell .num{font-size:11px;font-weight:800;line-height:1}
+  .planner-cell .dots{display:flex;gap:2px;margin-top:3px;flex-wrap:wrap;justify-content:center}
+  .planner-cell .dot-p{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+
+  .planner-section{
+    padding:14px 0;border-bottom:1px solid var(--border);
+  }
+  .planner-section:last-child{border-bottom:none;padding-bottom:0}
+  .planner-section:first-of-type{padding-top:0}
+  .planner-section-title{
+    font-size:12px;font-weight:800;color:var(--text);
+    margin-bottom:10px;letter-spacing:.3px;
+  }
+
+  .inline-form{display:flex;gap:6px;margin-top:8px}
+  .inline-form input{padding:9px 11px;font-size:13px;border-radius:9px}
+  .inline-form button{
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    border:none;color:#fff;width:42px;border-radius:9px;
+    font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0;
+    font-family:inherit;transition:.18s;
+  }
+  .inline-form button:hover{transform:scale(1.05)}
+
+  .task-item{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 11px;background:var(--surface2);
+    border:1px solid var(--border);border-radius:10px;margin-bottom:6px;
+    transition:.18s;
+  }
+  .task-item.done{opacity:.55}
+  .task-item.done span{text-decoration:line-through;color:var(--muted)}
+  .task-item input[type=checkbox]{
+    width:18px;height:18px;cursor:pointer;flex-shrink:0;
+    accent-color:var(--primary);
+  }
+  .task-item span{flex:1;font-size:13px;font-weight:600}
+  .task-item .del{width:24px;height:24px;font-size:12px}
+
+  .event-item{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 11px;background:var(--surface2);
+    border:1px solid var(--border);border-radius:10px;margin-bottom:6px;
+    border-left:3px solid var(--accent);
+  }
+  .event-time{
+    font-size:12px;font-weight:800;color:var(--accent);
+    min-width:48px;font-variant-numeric:tabular-nums;
+  }
+  .event-title{flex:1;font-size:13px;font-weight:600}
+  .event-item .del{width:24px;height:24px;font-size:12px}
+
+  .meal-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .meal-row:last-child{margin-bottom:0}
+  .meal-row label{font-size:12px;font-weight:700;min-width:95px;color:var(--muted)}
+  .meal-row input{flex:1;padding:9px 11px;font-size:13px;border-radius:9px}
+
+  .habit-row{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 0;
+  }
+  .habit-row span:first-child{font-size:13px;font-weight:700;min-width:110px}
+  .habit-btn{
+    background:var(--surface2);border:1px solid var(--border);
+    color:var(--text);width:32px;height:32px;border-radius:9px;
+    cursor:pointer;font-size:16px;font-weight:800;font-family:inherit;
+    transition:.18s;
+  }
+  .habit-btn:hover{border-color:var(--primary);background:var(--surface)}
+  .habit-val{font-size:13px;font-weight:700;min-width:70px;text-align:center}
+  .habit-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;padding:9px 8px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);font-weight:700}
   td{padding:10px 8px;border-bottom:1px solid #e0f5f3}
   tr:last-child td{border-bottom:none}
   td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
@@ -254,15 +342,17 @@
   tr.worst td{background:rgba(251,113,133,.06)}
   .table-scroll{overflow-x:auto}
 
-  /* BOTTOM NAV (móvil) */
   @media(max-width:640px){
     body{padding:12px 10px 90px}
     .brand h1{font-size:16px}
     .brand .sub{font-size:10px}
     .logo{width:42px;height:42px;font-size:19px}
-    .stat .value{font-size:18px}
+    .stat .value{font-size:17px}
     .tabs button{padding:8px 12px;font-size:12px}
     .card{padding:14px}
+    .planner-cell{min-height:44px}
+    .planner-cell .num{font-size:10px}
+    .meal-row label{min-width:80px;font-size:11px}
   }
 </style>
 </head>
@@ -271,35 +361,34 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="logo">💰</div>
+      <div class="logo">🇭🇳</div>
       <div>
         <h1>Mi Presupuesto <span id="yearLabel">2027</span></h1>
-        <p class="sub">Planifica · Ahorra · Cumple tus metas</p>
+        <p class="sub">Lempiras · Honduras · Planner incluido</p>
       </div>
     </div>
     <div class="tools">
       <select id="currency" title="Moneda">
-        <option value="$">$</option>
-        <option value="€">€</option>
-        <option value="₲">₲</option>
-        <option value="S/">S/</option>
-        <option value="MX$">MX$</option>
-        <option value="COP$">COP$</option>
-        <option value="AR$">AR$</option>
+        <option value="L">L (Lempira)</option>
+        <option value="$">$ (USD)</option>
+        <option value="€">€ (EUR)</option>
       </select>
-      <button id="btnExport" class="btn-ghost">⬇</button>
-      <label for="fileImport" class="btn-ghost">⬆</label>
+      <button id="btnExport" class="btn-ghost" title="Exportar">⬇</button>
+      <label for="fileImport" class="btn-ghost" title="Importar">⬆</label>
       <input type="file" id="fileImport" accept="application/json" hidden />
-      <button id="btnReset" class="btn-ghost danger">↺</button>
+      <button id="btnReset" class="btn-ghost danger" title="Reiniciar">↺</button>
     </div>
   </header>
 
   <nav class="tabs">
     <button data-tab="resumen" class="active">📊 Resumen</button>
+    <button data-tab="planner">📔 Planner</button>
     <button data-tab="ingresos">💰 Ingresos</button>
     <button data-tab="gastos">🧾 Gastos</button>
     <button data-tab="metas">🎯 Metas</button>
     <button data-tab="recordatorios">🔔 Recordatorios</button>
+    <button data-tab="consejos">💡 Consejos</button>
+    <button data-tab="tiendas">🏪 Dónde comprar</button>
     <button data-tab="meses">📅 Meses</button>
   </nav>
 
@@ -323,13 +412,31 @@
     </div>
   </section>
 
+  <!-- ============ PLANNER ============ -->
+  <section class="tab-panel" id="panel-planner">
+    <div class="card">
+      <div class="planner-head">
+        <button id="prevMonth" title="Mes anterior">◀</button>
+        <h3 id="plannerMonthLabel">Enero 2027</h3>
+        <button id="todayBtn" class="today-btn" title="Ir a hoy">Hoy</button>
+        <button id="nextMonth" title="Mes siguiente">▶</button>
+      </div>
+      <div class="planner-weekdays">
+        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div>
+        <div>Vie</div><div>Sáb</div><div>Dom</div>
+      </div>
+      <div id="plannerGrid" class="planner-grid"></div>
+    </div>
+    <div id="plannerDayDetail"></div>
+  </section>
+
   <!-- ============ INGRESOS ============ -->
   <section class="tab-panel" id="panel-ingresos">
     <div class="card">
       <h3>Agregar ingreso</h3>
       <form id="formIngreso" class="form-grid">
         <input name="nombre" placeholder="Nombre (ej: Salario)" required />
-        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto" required />
+        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto (L)" required />
         <select name="freq">
           <option value="mensual">Mensual</option>
           <option value="anual">Anual</option>
@@ -337,12 +444,11 @@
         </select>
         <select name="mes" class="hidden"></select>
         <select name="cat">
-          <option>Salario</option>
-          <option>Freelance</option>
-          <option>Inversiones</option>
-          <option>Ventas</option>
-          <option>Otros</option>
+          <option>Salario</option><option>Freelance</option>
+          <option>Inversiones</option><option>Ventas</option>
+          <option>Remesas</option><option>Otros</option>
         </select>
+        <select name="tienda" style="visibility:hidden"></select>
         <button type="submit" class="btn-primary">+ Agregar</button>
       </form>
     </div>
@@ -358,7 +464,7 @@
       <h3>Agregar gasto</h3>
       <form id="formGasto" class="form-grid">
         <input name="nombre" placeholder="Nombre (ej: Alquiler)" required />
-        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto" required />
+        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto (L)" required />
         <select name="freq">
           <option value="mensual">Mensual</option>
           <option value="anual">Anual</option>
@@ -366,17 +472,13 @@
         </select>
         <select name="mes" class="hidden"></select>
         <select name="cat">
-          <option>Vivienda</option>
-          <option>Alimentación</option>
-          <option>Transporte</option>
-          <option>Salud</option>
-          <option>Educación</option>
-          <option>Ocio</option>
-          <option>Servicios</option>
-          <option>Deudas</option>
-          <option>Ahorro/Inversión</option>
-          <option>Otros</option>
+          <option>Vivienda</option><option>Alimentación</option>
+          <option>Transporte</option><option>Salud</option>
+          <option>Educación</option><option>Ocio</option>
+          <option>Servicios</option><option>Deudas</option>
+          <option>Ahorro/Inversión</option><option>Otros</option>
         </select>
+        <select name="tienda"><option value="">¿Dónde? (opcional)</option></select>
         <button type="submit" class="btn-primary">+ Agregar</button>
       </form>
     </div>
@@ -392,7 +494,7 @@
       <h3>Crear nueva meta</h3>
       <form id="formMeta" class="form-grid">
         <input name="nombre" placeholder="Nombre (ej: Viaje)" required />
-        <input name="objetivo" type="number" min="0" step="0.01" placeholder="Meta $" required />
+        <input name="objetivo" type="number" min="0" step="0.01" placeholder="Meta (L)" required />
         <input name="ahorrado" type="number" min="0" step="0.01" placeholder="Ya ahorrado" value="0" />
         <select name="mes"></select>
         <select name="color">
@@ -403,6 +505,7 @@
           <option value="#fb7185">Coral</option>
           <option value="#8b5cf6">Morado</option>
         </select>
+        <select name="tienda" style="visibility:hidden"></select>
         <button type="submit" class="btn-primary">+ Crear</button>
       </form>
     </div>
@@ -415,8 +518,8 @@
     <div class="card">
       <h3>Nuevo recordatorio de compra</h3>
       <form id="formRecordatorio" class="form-grid">
-        <input name="nombre" placeholder="¿Qué comprar? (ej: Leche, pagar luz)" required />
-        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto (opcional)" />
+        <input name="nombre" placeholder="¿Qué comprar? (ej: Leche)" required />
+        <input name="monto" type="number" min="0" step="0.01" placeholder="Monto (L)" />
         <input name="datetime" type="datetime-local" required />
         <select name="recurrencia">
           <option value="none">Una vez</option>
@@ -428,12 +531,39 @@
           <option value="normal">Normal</option>
           <option value="alta">Alta</option>
         </select>
+        <select name="tienda" style="visibility:hidden"></select>
         <button type="submit" class="btn-primary">+ Recordar</button>
       </form>
     </div>
     <div class="card">
       <h3>Mis recordatorios</h3>
       <div id="listaRecordatorios"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONSEJOS ============ -->
+  <section class="tab-panel" id="panel-consejos">
+    <div class="card">
+      <h3>💡 Consejos personalizados para ti</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">
+        Analizamos tus números y te damos recomendaciones adaptadas a tu situación.
+      </p>
+      <div id="listaConsejos"></div>
+    </div>
+    <div class="card">
+      <h3>🇭🇳 Consejos financieros de Honduras</h3>
+      <div id="consejosHN"></div>
+    </div>
+  </section>
+
+  <!-- ============ DÓNDE COMPRAR ============ -->
+  <section class="tab-panel" id="panel-tiendas">
+    <div class="card">
+      <h3>🏪 Dónde comprar en Honduras</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">
+        Directorio de tiendas y consejos para ahorrar en cada categoría.
+      </p>
+      <div id="listaTiendas"></div>
     </div>
   </section>
 
@@ -464,20 +594,102 @@
 /* =========================================================
    CONFIGURACIÓN
    ========================================================= */
-const STORAGE_KEY = 'presupuesto-2027-v2';
+const STORAGE_KEY = 'presupuesto-hn-2027-v2';
 const YEAR = 2027;
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
                'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const PALETTE = ['#0d9488','#0284c7','#10b981','#f59e0b','#fb7185',
                  '#8b5cf6','#06b6d4','#84cc16','#f97316','#ec4899'];
 
+const STORES_HN = [
+  { cat:'Supermercados y mercados', icon:'🛒', stores:[
+    {name:'La Colonia', tip:'Especiales semanales (miércoles). Tarjeta Colonia con descuentos y puntos. Precios medios-altos.'},
+    {name:'Supermercados La Antorcha', tip:'Buenos precios en productos básicos. Ofertas los fines de semana.'},
+    {name:'PriceSmart', tip:'Membresía anual (~L 700). Ahorras si compras al por mayor (familias de 4+).'},
+    {name:'Walmart / Más x Menos', tip:'Precios bajos todos los días. Compara con La Colonia.'},
+    {name:'Súper Fresko', tip:'Frescos y verduras a buen precio. Frutas de temporada.'},
+    {name:'Mercado San Isidro (Tegucigalpa)', tip:'El más barato para frutas, verduras y carnes. Lleva efectivo y regatea.'},
+    {name:'Mercado Zonal Belén', tip:'Alternativa al San Isidro. Precios similares, menos gente.'}
+  ]},
+  { cat:'Ferreterías y construcción', icon:'🔧', stores:[
+    {name:'EPA', tip:'Promociones de temporada. Tarjeta EPA con puntos.'},
+    {name:'Ace Hardware', tip:'Buena atención y variedad. Precios un poco más altos pero calidad.'},
+    {name:'Ferretería Larach & Cía', tip:'Clásica hondureña. Materiales de construcción al por mayor.'},
+    {name:'Ferreterías locales de barrio', tip:'Para cosas pequeñas, mejor precio que las grandes.'}
+  ]},
+  { cat:'Electrodomésticos y tecnología', icon:'📺', stores:[
+    {name:'Diunsa', tip:'Planes de financiamiento sin intereses. Compara precios antes.'},
+    {name:'Jetstereo', tip:'Ofertas en línea. Buen servicio técnico. Cupones de descuento.'},
+    {name:'La Curacao', tip:'Financiamiento fácil. OJO: revisa bien las tasas de interés.'},
+    {name:'RadioShack', tip:'Electrónica y accesorios. Precios competitivos en cables.'},
+    {name:'Amazon / eBay con casillero', tip:'Aerocasillas, Boxi, Sercargo. Suma envío y arancel.'}
+  ]},
+  { cat:'Farmacias y salud', icon:'💊', stores:[
+    {name:'Farmacia Kielsa', tip:'Genéricos más baratos que de marca. Programa de puntos.'},
+    {name:'Farmacia Simán', tip:'Descuentos con tarjeta Simán. Buenas promociones.'},
+    {name:'Farmacia El Ahorro', tip:'Buenos precios en medicamentos comunes.'},
+    {name:'IHSS (si tienes trabajo formal)', tip:'Úsalo. Ahorra muchísimo en consultas y medicamentos.'}
+  ]},
+  { cat:'Ropa y calzado', icon:'👕', stores:[
+    {name:'Cascadas / City Mall / Multiplaza', tip:'Compara antes de comprar. Rebajas en enero, julio y diciembre.'},
+    {name:'Mercado Guadalupano', tip:'Ropa a buen precio. Regatea. Buena para ropa de niños.'},
+    {name:'Tiendas de ropa usada', tip:'Muy económico si buscas bien. Ropa de trabajo o escolar.'}
+  ]},
+  { cat:'Servicios básicos', icon:'💡', stores:[
+    {name:'ENEE (energía eléctrica)', tip:'Paga a tiempo. Bombillos LED (ahorro ~60%). Desconecta sin uso.'},
+    {name:'Hondutel / Claro / Tigo', tip:'Compara planes. Pide descuento por pago puntual.'},
+    {name:'Aguas de San Pedro / SANAA', tip:'Revisa fugas regularmente. Una llave que gotea = L 200+/mes.'},
+    {name:'Internet / Cable', tip:'Paquetes combinados ahorran hasta 30%.'}
+  ]},
+  { cat:'Combustible y transporte', icon:'⛽', stores:[
+    {name:'Gasolineras Uno', tip:'Programa de puntos. App Uno con cupones.'},
+    {name:'Puma', tip:'App Puma con cupones. Estaciones modernas.'},
+    {name:'Texaco', tip:'Precios similares, elige por conveniencia.'},
+    {name:'Transporte público', tip:'Bus o taxi colectivo ahorra hasta 70% vs carro propio.'}
+  ]},
+  { cat:'Alimentación y restaurantes', icon:'🍽️', stores:[
+    {name:'Cocinar en casa', tip:'Ahorra hasta 60% vs comer fuera. Planifica menús semanales.'},
+    {name:'Comida rápida', tip:'Limita a 1-2 veces por semana. Cupones solo en promociones.'},
+    {name:'Almuerzos del trabajo', tip:'Llevar de casa ahorra L 50-80 diarios = L 1,000-1,600/mes.'}
+  ]},
+  { cat:'Educación', icon:'📚', stores:[
+    {name:'UNAH / Universidades privadas', tip:'Becas y financiamiento. Pregunta en bienestar estudiantil.'},
+    {name:'Librería Metro / Progreso', tip:'Útiles escolares en rebajas (enero/febrero). Al por mayor.'},
+    {name:'Fotocopias vs libros', tip:'A veces conviene fotocopiar capítulos.'}
+  ]},
+  { cat:'Entretenimiento y ocio', icon:'🎮', stores:[
+    {name:'Cine', tip:'Martes de cine tienen descuento. Matinée más barata.'},
+    {name:'Streaming', tip:'Comparte cuentas familiares. Ahorras 50-75%.'},
+    {name:'Salidas', tip:'Establece límite mensual. Usa efectivo para no excederte.'}
+  ]},
+  { cat:'Deudas y créditos', icon:'💳', stores:[
+    {name:'Pago mínimo vs total', tip:'Paga SIEMPRE más del mínimo. El mínimo solo cubre intereses.'},
+    {name:'Tarjetas de crédito', tip:'Prioriza las de mayor tasa. Método bola de nieve.'},
+    {name:'Préstamos personales', tip:'Compara tasas entre BAC, Ficohsa, Atlántida, Banpaís.'},
+    {name:'Cooperativas', tip:'Suelen tener mejores tasas que los bancos.'}
+  ]},
+  { cat:'Ahorro e inversión', icon:'🏦', stores:[
+    {name:'Cuenta de ahorro', tip:'Busca la que tenga mejor tasa. Compara entre bancos.'},
+    {name:'Certificados de depósito', tip:'Mejor tasa que cuenta de ahorro. Fondos que no tocarás 6-12 meses.'},
+    {name:'Fondos de inversión', tip:'Pregunta por fondos de renta fija (menos riesgo).'},
+    {name:'Ahorro en efectivo', tip:'Evítalo. La inflación te come el dinero.'}
+  ]}
+];
+
 let state = {
-  currency: '$',
+  currency: 'L',
   incomes: [],
   expenses: [],
   goals: [],
-  reminders: []
+  reminders: [],
+  planner: {}
 };
+
+/* Planner vars */
+let plannerMonth = new Date().getMonth();
+let plannerYear = YEAR;
+let selectedPlannerDate = null;
 
 /* =========================================================
    UTILIDADES
@@ -487,12 +699,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function fmt(n){
-  const cur = state.currency || '$';
+  const cur = state.currency || 'L';
   const num = Math.round(Number(n) || 0);
-  return cur + new Intl.NumberFormat('es-ES').format(num);
+  return cur + ' ' + new Intl.NumberFormat('es-HN').format(num);
 }
 function fmtShort(n){
-  const cur = state.currency || '$';
+  const cur = state.currency || 'L';
   const v = Math.abs(Number(n) || 0);
   if(v >= 1e6) return cur + (v/1e6).toFixed(1) + 'M';
   if(v >= 1e3) return cur + (v/1e3).toFixed(1) + 'k';
@@ -503,9 +715,7 @@ function amountInMonth(item, m){
   return (Number(item.month) === m) ? (Number(item.amount) || 0) : 0;
 }
 function yearlyAmount(item){
-  return item.freq === 'mensual'
-    ? (Number(item.amount) || 0) * 12
-    : (Number(item.amount) || 0);
+  return item.freq === 'mensual' ? (Number(item.amount) || 0) * 12 : (Number(item.amount) || 0);
 }
 function monthTotals(m){
   const inc = state.incomes.reduce((s, i) => s + amountInMonth(i, m), 0);
@@ -514,10 +724,7 @@ function monthTotals(m){
 }
 function yearTotals(){
   let inc = 0, exp = 0;
-  for(let m = 0; m < 12; m++){
-    const t = monthTotals(m);
-    inc += t.inc; exp += t.exp;
-  }
+  for(let m = 0; m < 12; m++){ const t = monthTotals(m); inc += t.inc; exp += t.exp; }
   return { inc, exp, bal: inc - exp };
 }
 function categoryTotals(){
@@ -526,20 +733,16 @@ function categoryTotals(){
     const key = e.cat || 'Otros';
     map[key] = (map[key] || 0) + yearlyAmount(e);
   });
-  return Object.entries(map).map(([name, value]) => ({ name, value }))
-    .sort((a, b) => b.value - a.value);
+  return Object.entries(map).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value);
 }
 function monthsUntil(monthIdx){
   const now = new Date();
   const target = new Date(YEAR, monthIdx, 1);
-  const diff = (target.getFullYear() - now.getFullYear()) * 12
-             + (target.getMonth() - now.getMonth());
+  const diff = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
   return Math.max(1, diff + 1);
 }
 function monthOptions(selected = 0){
-  return MESES.map((m, i) =>
-    `<option value="${i}" ${i === selected ? 'selected' : ''}>${m}</option>`
-  ).join('');
+  return MESES.map((m, i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>${m}</option>`).join('');
 }
 function formatDateTime(iso){
   const d = new Date(iso);
@@ -548,6 +751,9 @@ function formatDateTime(iso){
   const h = String(d.getHours()).padStart(2,'0');
   const min = String(d.getMinutes()).padStart(2,'0');
   return `${day} ${month} ${d.getFullYear()} · ${h}:${min}`;
+}
+function dayKey(date){
+  return date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
 }
 
 /* =========================================================
@@ -563,6 +769,7 @@ function load(){
       const data = JSON.parse(raw);
       state = Object.assign(state, data);
       if(!state.reminders) state.reminders = [];
+      if(!state.planner) state.planner = {};
       return true;
     }
   } catch(e){}
@@ -573,41 +780,261 @@ function load(){
    DATOS DE EJEMPLO
    ========================================================= */
 function seed(){
+  state.currency = 'L';
   state.incomes = [
-    { id: uid(), name: 'Salario', amount: 2500, freq: 'mensual', month: 0, cat: 'Salario' },
-    { id: uid(), name: 'Freelance', amount: 400, freq: 'mensual', month: 0, cat: 'Freelance' },
-    { id: uid(), name: 'Bono anual', amount: 1500, freq: 'anual', month: 11, cat: 'Salario' }
+    { id: uid(), name: 'Salario', amount: 18000, freq: 'mensual', month: 0, cat: 'Salario' },
+    { id: uid(), name: 'Freelance', amount: 3500, freq: 'mensual', month: 0, cat: 'Freelance' },
+    { id: uid(), name: 'Aguinaldo (13vo)', amount: 18000, freq: 'anual', month: 11, cat: 'Salario' },
+    { id: uid(), name: '14vo mes', amount: 18000, freq: 'anual', month: 5, cat: 'Salario' }
   ];
   state.expenses = [
-    { id: uid(), name: 'Alquiler', amount: 700, freq: 'mensual', month: 0, cat: 'Vivienda' },
-    { id: uid(), name: 'Supermercado', amount: 450, freq: 'mensual', month: 0, cat: 'Alimentación' },
-    { id: uid(), name: 'Transporte', amount: 150, freq: 'mensual', month: 0, cat: 'Transporte' },
-    { id: uid(), name: 'Servicios', amount: 120, freq: 'mensual', month: 0, cat: 'Servicios' },
-    { id: uid(), name: 'Ocio', amount: 200, freq: 'mensual', month: 0, cat: 'Ocio' },
-    { id: uid(), name: 'Ahorro auto', amount: 300, freq: 'mensual', month: 0, cat: 'Ahorro/Inversión' }
+    { id: uid(), name: 'Alquiler', amount: 5500, freq: 'mensual', month: 0, cat: 'Vivienda', store: '' },
+    { id: uid(), name: 'Supermercado', amount: 4500, freq: 'mensual', month: 0, cat: 'Alimentación', store: 'La Colonia' },
+    { id: uid(), name: 'Transporte / Combustible', amount: 2000, freq: 'mensual', month: 0, cat: 'Transporte', store: 'Uno' },
+    { id: uid(), name: 'ENEE (energía)', amount: 900, freq: 'mensual', month: 0, cat: 'Servicios', store: 'ENEE' },
+    { id: uid(), name: 'Agua', amount: 300, freq: 'mensual', month: 0, cat: 'Servicios', store: '' },
+    { id: uid(), name: 'Internet + Cable', amount: 700, freq: 'mensual', month: 0, cat: 'Servicios', store: 'Tigo' },
+    { id: uid(), name: 'Celular', amount: 450, freq: 'mensual', month: 0, cat: 'Servicios', store: 'Claro' },
+    { id: uid(), name: 'Ocio / Salidas', amount: 1500, freq: 'mensual', month: 0, cat: 'Ocio', store: '' },
+    { id: uid(), name: 'Ahorro programado', amount: 2500, freq: 'mensual', month: 0, cat: 'Ahorro/Inversión', store: '' }
   ];
   state.goals = [
-    { id: uid(), name: 'Fondo de emergencia', target: 9000, saved: 3000, month: 11, color: '#0d9488' },
-    { id: uid(), name: 'Viaje soñado', target: 2500, saved: 400, month: 6, color: '#0284c7' },
-    { id: uid(), name: 'Auto nuevo', target: 12000, saved: 800, month: 11, color: '#8b5cf6' }
+    { id: uid(), name: 'Fondo de emergencia', target: 60000, saved: 15000, month: 11, color: '#0d9488' },
+    { id: uid(), name: 'Viaje a Roatán', target: 15000, saved: 3000, month: 6, color: '#0284c7' },
+    { id: uid(), name: 'Enganche de carro', target: 80000, saved: 8000, month: 11, color: '#8b5cf6' }
   ];
   state.reminders = [
-    { id: uid(), name: 'Pagar tarjeta de crédito', amount: 350, datetime: new Date(Date.now() + 3*24*60*60*1000).toISOString(), recurrence: 'monthly', priority: 'alta', notified: false },
-    { id: uid(), name: 'Comprar víveres', amount: 120, datetime: new Date(Date.now() + 1*24*60*60*1000).toISOString(), recurrence: 'weekly', priority: 'normal', notified: false }
+    { id: uid(), name: 'Pagar tarjeta de crédito', amount: 2500, datetime: new Date(Date.now() + 3*24*60*60*1000).toISOString(), recurrence: 'monthly', priority: 'alta', notified: false },
+    { id: uid(), name: 'Comprar víveres de la semana', amount: 1200, datetime: new Date(Date.now() + 1*24*60*60*1000).toISOString(), recurrence: 'weekly', priority: 'normal', notified: false },
+    { id: uid(), name: 'Pagar ENEE', amount: 900, datetime: new Date(Date.now() + 7*24*60*60*1000).toISOString(), recurrence: 'monthly', priority: 'alta', notified: false }
   ];
+  // Planner de ejemplo
+  const today = new Date();
+  const tKey = dayKey(today);
+  const tomorrow = new Date(today.getTime() + 24*60*60*1000);
+  const tmKey = dayKey(tomorrow);
+  const plus3 = new Date(today.getTime() + 3*24*60*60*1000);
+  const p3Key = dayKey(plus3);
+  state.planner = {
+    [tKey]: {
+      tasks: [
+        {id: uid(), text: 'Pagar la luz', done: false},
+        {id: uid(), text: 'Comprar víveres', done: true}
+      ],
+      events: [
+        {id: uid(), time: '09:00', title: 'Reunión de trabajo'},
+        {id: uid(), time: '17:00', title: 'Gimnasio'}
+      ],
+      notes: 'Día productivo. Recordar llamar al banco.',
+      meals: {desayuno: 'Café con pan', almuerzo: 'Pollo con arroz', cena: 'Sopa de verduras'},
+      habits: {water: 4, exercise: false}
+    },
+    [tmKey]: {
+      tasks: [{id: uid(), text: 'Llamar al banco', done: false}],
+      events: [],
+      notes: '',
+      meals: {desayuno: '', almuerzo: '', cena: ''},
+      habits: {water: 0, exercise: false}
+    },
+    [p3Key]: {
+      tasks: [],
+      events: [{id: uid(), time: '15:30', title: 'Cita médica'}],
+      notes: 'Llevar exámenes de laboratorio.',
+      meals: {desayuno: '', almuerzo: '', cena: ''},
+      habits: {water: 0, exercise: false}
+    }
+  };
+}
+
+/* =========================================================
+   PLANNER: DATOS
+   ========================================================= */
+function getDayData(key){
+  if(!state.planner) state.planner = {};
+  if(!state.planner[key]){
+    state.planner[key] = {
+      tasks: [], events: [], notes: '',
+      meals: { desayuno: '', almuerzo: '', cena: '' },
+      habits: { water: 0, exercise: false }
+    };
+  }
+  const d = state.planner[key];
+  if(!d.tasks) d.tasks = [];
+  if(!d.events) d.events = [];
+  if(!d.meals) d.meals = { desayuno: '', almuerzo: '', cena: '' };
+  if(!d.habits) d.habits = { water: 0, exercise: false };
+  if(typeof d.notes !== 'string') d.notes = '';
+  return d;
+}
+
+/* =========================================================
+   PLANNER: CALENDARIO
+   ========================================================= */
+function renderPlannerCalendar(){
+  const firstDay = new Date(plannerYear, plannerMonth, 1);
+  const firstWeekday = (firstDay.getDay() + 6) % 7; // Lunes = 0
+  const daysInMonth = new Date(plannerYear, plannerMonth + 1, 0).getDate();
+  const today = new Date();
+  const todayKey = dayKey(today);
+
+  let html = '';
+  // Días del mes anterior
+  const prevMonthDays = new Date(plannerYear, plannerMonth, 0).getDate();
+  for(let i = firstWeekday - 1; i >= 0; i--){
+    const day = prevMonthDays - i;
+    const date = new Date(plannerYear, plannerMonth - 1, day);
+    html += dayCellHTML(date.getDate(), dayKey(date), true, false);
+  }
+  // Días del mes actual
+  for(let d = 1; d <= daysInMonth; d++){
+    const date = new Date(plannerYear, plannerMonth, d);
+    const key = dayKey(date);
+    html += dayCellHTML(d, key, false, key === todayKey);
+  }
+  // Días del mes siguiente
+  const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+  const remaining = totalCells - firstWeekday - daysInMonth;
+  for(let d = 1; d <= remaining; d++){
+    const date = new Date(plannerYear, plannerMonth + 1, d);
+    html += dayCellHTML(d, dayKey(date), true, false);
+  }
+
+  document.getElementById('plannerGrid').innerHTML = html;
+  document.getElementById('plannerMonthLabel').textContent = MESES[plannerMonth] + ' ' + plannerYear;
+}
+
+function dayCellHTML(day, key, isOther, isToday){
+  const data = state.planner[key];
+  let dots = '';
+  if(data){
+    const pendingTasks = (data.tasks || []).filter(t => !t.done).length;
+    if(pendingTasks > 0) dots += '<span class="dot-p" style="background:var(--red)"></span>';
+    if((data.events || []).length > 0) dots += '<span class="dot-p" style="background:var(--accent)"></span>';
+    if(data.meals && (data.meals.desayuno || data.meals.almuerzo || data.meals.cena))
+      dots += '<span class="dot-p" style="background:var(--green)"></span>';
+    if(data.notes && data.notes.trim()) dots += '<span class="dot-p" style="background:var(--purple)"></span>';
+    if(data.habits && (data.habits.water > 0 || data.habits.exercise))
+      dots += '<span class="dot-p" style="background:var(--yellow)"></span>';
+  }
+  const selected = selectedPlannerDate === key ? 'selected' : '';
+  const cls = `planner-cell ${isOther ? 'other' : ''} ${isToday ? 'today' : ''} ${selected}`;
+  return `<div class="${cls}" data-key="${key}">
+    <span class="num">${day}</span>
+    <div class="dots">${dots}</div>
+  </div>`;
+}
+
+/* =========================================================
+   PLANNER: DETALLE DEL DÍA
+   ========================================================= */
+function renderPlannerDay(){
+  const cont = document.getElementById('plannerDayDetail');
+  if(!selectedPlannerDate){
+    cont.innerHTML = '<div class="card"><p class="empty">👆 Toca un día del calendario para ver o agregar tus planes</p></div>';
+    return;
+  }
+  const data = getDayData(selectedPlannerDate);
+  const parts = selectedPlannerDate.split('-').map(Number);
+  const y = parts[0], m = parts[1], d = parts[2];
+  const date = new Date(y, m - 1, d);
+  const dayName = DIAS[date.getDay()];
+
+  const tasksHtml = data.tasks.length === 0
+    ? '<p class="empty" style="padding:8px;font-size:12px">Sin tareas</p>'
+    : data.tasks.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} class="task-check" data-task-id="${t.id}">
+          <span>${esc(t.text)}</span>
+          <button class="del" data-task-id="${t.id}" data-del-type="task">✕</button>
+        </div>
+      `).join('');
+
+  const eventsSorted = [...data.events].sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  const eventsHtml = eventsSorted.length === 0
+    ? '<p class="empty" style="padding:8px;font-size:12px">Sin eventos</p>'
+    : eventsSorted.map(ev => `
+        <div class="event-item">
+          <span class="event-time">${esc(ev.time)}</span>
+          <span class="event-title">${esc(ev.title)}</span>
+          <button class="del" data-event-id="${ev.id}" data-del-type="event">✕</button>
+        </div>
+      `).join('');
+
+  cont.innerHTML = `
+    <div class="card">
+      <h3>📅 ${dayName} ${d} de ${MESES[m-1]} ${y}</h3>
+
+      <div class="planner-section">
+        <div class="planner-section-title">✅ TAREAS</div>
+        ${tasksHtml}
+        <form id="formTask" class="inline-form">
+          <input name="text" placeholder="Agregar tarea..." required>
+          <button type="submit" title="Agregar">+</button>
+        </form>
+      </div>
+
+      <div class="planner-section">
+        <div class="planner-section-title">📅 EVENTOS</div>
+        ${eventsHtml}
+        <form id="formEvent" class="inline-form">
+          <input name="time" type="time" required style="max-width:110px">
+          <input name="title" placeholder="Evento..." required>
+          <button type="submit" title="Agregar">+</button>
+        </form>
+      </div>
+
+      <div class="planner-section">
+        <div class="planner-section-title">🍽️ COMIDAS DEL DÍA</div>
+        <div class="meal-row">
+          <label>🌅 Desayuno</label>
+          <input class="meal-input" data-meal="desayuno" value="${esc(data.meals.desayuno)}" placeholder="Ej: Café con pan">
+        </div>
+        <div class="meal-row">
+          <label>☀️ Almuerzo</label>
+          <input class="meal-input" data-meal="almuerzo" value="${esc(data.meals.almuerzo)}" placeholder="Ej: Pollo con arroz">
+        </div>
+        <div class="meal-row">
+          <label>🌙 Cena</label>
+          <input class="meal-input" data-meal="cena" value="${esc(data.meals.cena)}" placeholder="Ej: Sopa">
+        </div>
+      </div>
+
+      <div class="planner-section">
+        <div class="planner-section-title">📝 NOTAS DEL DÍA</div>
+        <textarea class="notes-area" data-notes placeholder="Escribe tus notas, reflexiones, recordatorios...">${esc(data.notes)}</textarea>
+      </div>
+
+      <div class="planner-section">
+        <div class="planner-section-title">🎯 HÁBITOS</div>
+        <div class="habit-row">
+          <span>💧 Agua</span>
+          <button class="habit-btn" data-habit="water" data-action="dec">−</button>
+          <span class="habit-val">${data.habits.water || 0} vasos</span>
+          <button class="habit-btn" data-habit="water" data-action="inc">+</button>
+        </div>
+        <div class="habit-row">
+          <span>🏃 Ejercicio</span>
+          <input type="checkbox" data-habit="exercise" ${data.habits.exercise ? 'checked' : ''}>
+          <span style="font-size:11px;color:var(--muted)">${data.habits.exercise ? '✅ Hecho' : 'Pendiente'}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPlanner(){
+  renderPlannerCalendar();
+  renderPlannerDay();
 }
 
 /* =========================================================
    NOTIFICACIONES
    ========================================================= */
 async function pedirPermisoNotificaciones(){
-  if(!('Notification' in window)){
-    alert('⚠️ Tu navegador no soporta notificaciones.');
-    return false;
-  }
+  if(!('Notification' in window)){ alert('⚠️ Tu navegador no soporta notificaciones.'); return false; }
   if(Notification.permission === 'granted') return true;
   if(Notification.permission === 'denied'){
-    alert('❌ Has bloqueado las notificaciones. Ve a configuración del navegador para activarlas.');
+    alert('❌ Has bloqueado las notificaciones. Ve a configuración del navegador.');
     return false;
   }
   const result = await Notification.requestPermission();
@@ -616,18 +1043,11 @@ async function pedirPermisoNotificaciones(){
 
 async function mostrarNotificacion(reminder){
   if(Notification.permission !== 'granted') return;
-  const title = reminder.priority === 'alta'
-    ? '🔴 ' + reminder.name
-    : '🛒 ' + reminder.name;
-  const body = (reminder.amount ? fmt(reminder.amount) + ' · ' : '') +
-               'Recordatorio de compra';
+  const title = reminder.priority === 'alta' ? '🔴 ' + reminder.name : '🛒 ' + reminder.name;
+  const body = (reminder.amount ? fmt(reminder.amount) + ' · ' : '') + 'Recordatorio de compra';
   const options = {
-    body,
-    icon: 'icono-192.png',
-    badge: 'icono-192.png',
-    vibrate: [200, 100, 200],
-    tag: reminder.id,
-    renotify: true,
+    body, icon: 'icono-192.png', badge: 'icono-192.png',
+    vibrate: [200, 100, 200], tag: reminder.id, renotify: true,
     requireInteraction: reminder.priority === 'alta'
   };
   try {
@@ -637,9 +1057,7 @@ async function mostrarNotificacion(reminder){
     } else {
       new Notification(title, options);
     }
-  } catch(e){
-    console.warn('Error mostrando notificación', e);
-  }
+  } catch(e){ console.warn('Error notificación', e); }
 }
 
 function checkReminders(){
@@ -651,80 +1069,55 @@ function checkReminders(){
       mostrarNotificacion(r);
       r.notified = true;
       changed = true;
-      // Recurrentes: programar el siguiente
       if(r.recurrence === 'daily'){
-        r.datetime = new Date(rt + 24*60*60*1000).toISOString();
-        r.notified = false;
+        r.datetime = new Date(rt + 24*60*60*1000).toISOString(); r.notified = false;
       } else if(r.recurrence === 'weekly'){
-        r.datetime = new Date(rt + 7*24*60*60*1000).toISOString();
-        r.notified = false;
+        r.datetime = new Date(rt + 7*24*60*60*1000).toISOString(); r.notified = false;
       } else if(r.recurrence === 'monthly'){
-        const d = new Date(r.datetime);
-        d.setMonth(d.getMonth() + 1);
-        r.datetime = d.toISOString();
-        r.notified = false;
+        const d = new Date(r.datetime); d.setMonth(d.getMonth() + 1);
+        r.datetime = d.toISOString(); r.notified = false;
       }
     }
   });
-  if(changed){
-    save();
-    renderRecordatorios();
-  }
+  if(changed){ save(); renderRecordatorios(); }
 }
 
 /* =========================================================
-   RENDER: BANNERS DE PERMISOS
+   RENDER: BANNERS
    ========================================================= */
 function renderNotifBanner(){
   const cont = document.getElementById('notifBanner');
-  if(!('Notification' in window) || Notification.permission === 'granted'){
-    cont.innerHTML = '';
-    return;
+  if(!('Notification' in window) || Notification.permission === 'granted' || Notification.permission === 'denied'){
+    cont.innerHTML = ''; return;
   }
-  if(Notification.permission === 'denied'){
-    cont.innerHTML = '';
-    return;
-  }
-  cont.innerHTML = `
-    <div class="notif-banner">
-      <div class="txt">🔔 Activa las notificaciones para recibir tus recordatorios de compra</div>
-      <button onclick="activarNotificaciones()">Activar</button>
-    </div>
-  `;
+  cont.innerHTML = `<div class="notif-banner">
+    <div class="txt">🔔 Activa las notificaciones para tus recordatorios</div>
+    <button onclick="activarNotificaciones()">Activar</button>
+  </div>`;
 }
 
 function renderPermisoBanner(){
   const cont = document.getElementById('permisoBanner');
   if(!('Notification' in window)){
-    cont.innerHTML = `<div class="card"><p class="empty">Tu navegador no soporta notificaciones push.</p></div>`;
-    return;
+    cont.innerHTML = `<div class="card"><p class="empty">Tu navegador no soporta notificaciones.</p></div>`; return;
   }
   if(Notification.permission === 'granted'){
-    cont.innerHTML = `
-      <div class="card" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3)">
-        <p style="font-size:13px;font-weight:700;color:var(--green)">
-          ✅ Notificaciones activadas. Recibirás tus recordatorios.
-        </p>
-      </div>
-    `;
-    return;
+    cont.innerHTML = `<div class="card" style="background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3)">
+      <p style="font-size:13px;font-weight:700;color:var(--green)">✅ Notificaciones activadas.</p>
+    </div>`; return;
   }
-  cont.innerHTML = `
-    <div class="notif-banner">
-      <div class="txt">🔔 Permite las notificaciones para que tus recordatorios te avisen</div>
-      <button onclick="activarNotificaciones()">Activar</button>
-    </div>
-  `;
+  cont.innerHTML = `<div class="notif-banner">
+    <div class="txt">🔔 Permite notificaciones para tus recordatorios</div>
+    <button onclick="activarNotificaciones()">Activar</button>
+  </div>`;
 }
 
 window.activarNotificaciones = async function(){
   const ok = await pedirPermisoNotificaciones();
   if(ok){
-    renderNotifBanner();
-    renderPermisoBanner();
+    renderNotifBanner(); renderPermisoBanner();
     new Notification('✅ Notificaciones activadas', {
-      body: 'Ya puedes recibir recordatorios de compra.',
-      icon: 'icono-192.png'
+      body: 'Ya puedes recibir recordatorios.', icon: 'icono-192.png'
     });
   }
 };
@@ -735,7 +1128,6 @@ window.activarNotificaciones = async function(){
 function renderResumen(){
   const y = yearTotals();
   const tasa = y.inc > 0 ? (y.bal / y.inc) * 100 : 0;
-
   document.getElementById('statsContainer').innerHTML = `
     <div class="stat green">
       <div class="label">Ingresos ${YEAR}</div>
@@ -758,28 +1150,19 @@ function renderResumen(){
       <div class="hint">Meta: 20% o más</div>
     </div>
   `;
-  renderMonthlyChart();
-  renderDonut();
-  renderMetasResumen();
+  renderMonthlyChart(); renderDonut(); renderMetasResumen();
 }
 
 function renderMonthlyChart(){
-  let max = 1;
-  const data = [];
-  for(let m = 0; m < 12; m++){
-    const t = monthTotals(m);
-    data.push(t);
-    max = Math.max(max, t.inc, t.exp);
-  }
+  let max = 1; const data = [];
+  for(let m = 0; m < 12; m++){ const t = monthTotals(m); data.push(t); max = Math.max(max, t.inc, t.exp); }
   document.getElementById('monthlyChart').innerHTML = `
     <div class="chart">
       ${data.map((t, i) => `
         <div class="chart-col">
           <div class="bars">
-            <div class="bar inc" style="height:${Math.max(2, (t.inc/max)*100)}%"
-                 title="${MESES[i]} · Ingresos: ${fmt(t.inc)}"></div>
-            <div class="bar exp" style="height:${Math.max(2, (t.exp/max)*100)}%"
-                 title="${MESES[i]} · Gastos: ${fmt(t.exp)}"></div>
+            <div class="bar inc" style="height:${Math.max(2, (t.inc/max)*100)}%" title="${MESES[i]} · Ingresos: ${fmt(t.inc)}"></div>
+            <div class="bar exp" style="height:${Math.max(2, (t.exp/max)*100)}%" title="${MESES[i]} · Gastos: ${fmt(t.exp)}"></div>
           </div>
           <span class="chart-label">${MESES[i].slice(0,3)}</span>
         </div>
@@ -796,24 +1179,17 @@ function renderDonut(){
   const cats = categoryTotals();
   const total = cats.reduce((s, c) => s + c.value, 0);
   const cont = document.getElementById('donutContainer');
-  if(total === 0){
-    cont.innerHTML = '<p class="empty">Sin gastos aún</p>';
-    return;
-  }
+  if(total === 0){ cont.innerHTML = '<p class="empty">Sin gastos aún</p>'; return; }
   let acc = 0;
   const stops = cats.map((c, i) => {
-    const start = (acc / total) * 100;
-    acc += c.value;
+    const start = (acc / total) * 100; acc += c.value;
     const end = (acc / total) * 100;
     return `${PALETTE[i % PALETTE.length]} ${start}% ${end}%`;
   }).join(', ');
   cont.innerHTML = `
     <div class="donut-wrap">
       <div class="donut" style="background:conic-gradient(${stops})">
-        <div class="donut-hole">
-          <span>${fmtShort(total)}</span>
-          <small>al año</small>
-        </div>
+        <div class="donut-hole"><span>${fmtShort(total)}</span><small>al año</small></div>
       </div>
       <div class="legend">
         ${cats.map((c, i) => `
@@ -831,8 +1207,7 @@ function renderDonut(){
 function renderMetasResumen(){
   const cont = document.getElementById('metasResumen');
   if(state.goals.length === 0){
-    cont.innerHTML = '<p class="empty">Aún no has creado metas. Ve a 🎯 Metas</p>';
-    return;
+    cont.innerHTML = '<p class="empty">Aún no has creado metas. Ve a 🎯 Metas</p>'; return;
   }
   const ahorrado = state.goals.reduce((s, g) => s + Number(g.saved || 0), 0);
   const total = state.goals.reduce((s, g) => s + Number(g.target || 0), 0);
@@ -843,12 +1218,9 @@ function renderMetasResumen(){
       <span style="font-weight:800">${fmt(ahorrado)} / ${fmt(total)}</span>
     </div>
     <div class="progress" style="height:11px">
-      <div class="progress-bar" style="width:${Math.min(100,pct)}%;
-        background:linear-gradient(90deg,var(--primary),var(--accent))"></div>
+      <div class="progress-bar" style="width:${Math.min(100,pct)}%;background:linear-gradient(90deg,var(--primary),var(--accent))"></div>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-top:8px">
-      ${pct.toFixed(1)}% completado · ${state.goals.length} meta(s)
-    </p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">${pct.toFixed(1)}% completado · ${state.goals.length} meta(s)</p>
   `;
 }
 
@@ -859,19 +1231,19 @@ const ICONS = {
   'Vivienda':'🏠','Alimentación':'🍽️','Transporte':'🚗','Salud':'🏥',
   'Educación':'📚','Ocio':'🎮','Servicios':'💡','Deudas':'💳',
   'Ahorro/Inversión':'🏦','Salario':'💼','Freelance':'💻',
-  'Inversiones':'📈','Ventas':'🛍️','Otros':'📦'
+  'Inversiones':'📈','Ventas':'🛍️','Remesas':'💸','Otros':'📦'
 };
 const freqLabel = f => f === 'mensual' ? 'Mensual' : f === 'anual' ? 'Anual' : 'Único';
 
 function renderListaItems(list, containerId, isIncome){
   const cont = document.getElementById(containerId);
   if(list.length === 0){
-    cont.innerHTML = `<p class="empty">No hay ${isIncome ? 'ingresos' : 'gastos'} registrados</p>`;
-    return;
+    cont.innerHTML = `<p class="empty">No hay ${isIncome ? 'ingresos' : 'gastos'} registrados</p>`; return;
   }
   cont.innerHTML = list.map(item => {
     const anual = yearlyAmount(item);
     const extra = item.freq !== 'mensual' ? ` · ${MESES[item.month]}` : '';
+    const storeTxt = item.store ? ` · 🏪 ${esc(item.store)}` : '';
     return `
       <div class="item">
         <div class="icon" style="background:${isIncome ? 'rgba(16,185,129,.15)' : 'rgba(251,113,133,.15)'}">
@@ -879,18 +1251,14 @@ function renderListaItems(list, containerId, isIncome){
         </div>
         <div>
           <div class="name">${esc(item.name)}</div>
-          <div class="meta">${esc(item.cat)} · ${freqLabel(item.freq)}${extra}</div>
+          <div class="meta">${esc(item.cat)} · ${freqLabel(item.freq)}${extra}${storeTxt}</div>
         </div>
-        <div class="amount">
-          ${fmt(item.amount)}
-          <small>${item.freq === 'mensual' ? fmt(anual) + ' / año' : 'al año'}</small>
-        </div>
-        <button class="del" data-id="${item.id}" data-type="${isIncome ? 'incomes' : 'expenses'}" title="Eliminar">✕</button>
+        <div class="amount">${fmt(item.amount)}<small>${item.freq === 'mensual' ? fmt(anual) + ' / año' : 'al año'}</small></div>
+        <button class="del" data-id="${item.id}" data-type="${isIncome ? 'incomes' : 'expenses'}">✕</button>
       </div>
     `;
   }).join('');
 }
-
 function renderIngresos(){ renderListaItems(state.incomes, 'listaIngresos', true); }
 function renderGastos(){ renderListaItems(state.expenses, 'listaGastos', false); }
 
@@ -900,8 +1268,7 @@ function renderGastos(){ renderListaItems(state.expenses, 'listaGastos', false);
 function renderMetas(){
   const cont = document.getElementById('listaMetas');
   if(state.goals.length === 0){
-    cont.innerHTML = '<p class="empty" style="grid-column:1/-1">No tienes metas todavía. ¡Crea la primera!</p>';
-    return;
+    cont.innerHTML = '<p class="empty" style="grid-column:1/-1">No tienes metas todavía. ¡Crea la primera!</p>'; return;
   }
   cont.innerHTML = state.goals.map(g => {
     const target = Number(g.target) || 0;
@@ -914,15 +1281,10 @@ function renderMetas(){
     return `
       <div class="goal">
         <div class="goal-head">
-          <div>
-            <h4>${esc(g.name)}</h4>
-            <small>Meta: ${fmt(target)} · ${MESES[g.month]} ${YEAR}</small>
-          </div>
-          <button class="del" data-id="${g.id}" data-type="goals" title="Eliminar">✕</button>
+          <div><h4>${esc(g.name)}</h4><small>Meta: ${fmt(target)} · ${MESES[g.month]} ${YEAR}</small></div>
+          <button class="del" data-id="${g.id}" data-type="goals">✕</button>
         </div>
-        <div class="progress">
-          <div class="progress-bar" style="width:${pct}%;background:${color}"></div>
-        </div>
+        <div class="progress"><div class="progress-bar" style="width:${pct}%;background:${color}"></div></div>
         <div class="goal-foot">
           <span class="vals">${fmt(saved)} / ${fmt(target)}</span>
           <span>· ${pct.toFixed(0)}%</span>
@@ -942,15 +1304,13 @@ function renderMetas(){
 function renderRecordatorios(){
   const cont = document.getElementById('listaRecordatorios');
   if(state.reminders.length === 0){
-    cont.innerHTML = '<p class="empty">No tienes recordatorios. ¡Agrega uno!</p>';
-    return;
+    cont.innerHTML = '<p class="empty">No tienes recordatorios. ¡Agrega uno!</p>'; return;
   }
   const now = Date.now();
   const sorted = [...state.reminders].sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
   cont.innerHTML = sorted.map(r => {
     const dt = new Date(r.datetime).getTime();
-    const isPast = dt < now;
-    const cls = isPast ? 'past' : '';
+    const cls = dt < now ? 'past' : '';
     const recLabel = { none: 'Una vez', daily: 'Diario', weekly: 'Semanal', monthly: 'Mensual' }[r.recurrence] || 'Una vez';
     const prioLabel = r.priority === 'alta' ? '🔴 Alta' : '🟢 Normal';
     return `
@@ -960,14 +1320,136 @@ function renderRecordatorios(){
           <div class="name">${esc(r.name)}</div>
           <div class="meta">${formatDateTime(r.datetime)} · ${recLabel} · ${prioLabel}</div>
         </div>
-        <div class="amount">
-          ${r.amount ? fmt(r.amount) : '—'}
-          <small>${r.notified ? '✓ avisado' : 'pendiente'}</small>
-        </div>
-        <button class="del" data-id="${r.id}" data-type="reminders" title="Eliminar">✕</button>
+        <div class="amount">${r.amount ? fmt(r.amount) : '—'}<small>${r.notified ? '✓ avisado' : 'pendiente'}</small></div>
+        <button class="del" data-id="${r.id}" data-type="reminders">✕</button>
       </div>
     `;
   }).join('');
+}
+
+/* =========================================================
+   RENDER: CONSEJOS
+   ========================================================= */
+function renderConsejos(){
+  const tips = [];
+  const y = yearTotals();
+  const tasa = y.inc > 0 ? (y.bal / y.inc) * 100 : 0;
+  const cats = categoryTotals();
+  const totalExp = cats.reduce((s, c) => s + c.value, 0);
+
+  if(y.inc === 0){
+    tips.push({type:'info', icon:'📝', title:'Empieza registrando tus ingresos',
+      text:'Sin ingresos registrados no podemos calcular tu presupuesto. Agrega tu salario y otras fuentes.'});
+  } else {
+    if(tasa < 0){
+      tips.push({type:'danger', icon:'🚨', title:'Estás gastando más de lo que ganas',
+        text:`Tu balance anual es negativo (${fmt(y.bal)}). Recorta al menos ${fmt(Math.abs(y.bal)/12)} al mes. Empieza por ocio y comida fuera de casa.`});
+    } else if(tasa < 10){
+      tips.push({type:'warning', icon:'⚠️', title:'Tu tasa de ahorro es baja',
+        text:`Ahorras el ${tasa.toFixed(1)}%. La regla 50/30/20 sugiere 20%. Reduce gastos variables.`});
+    } else if(tasa < 20){
+      tips.push({type:'info', icon:'📊', title:'Buen camino, puedes mejorar',
+        text:`Ahorras el ${tasa.toFixed(1)}%. Meta: 20%. Te faltan ${fmt(y.inc*0.2 - y.bal)} al año.`});
+    } else {
+      tips.push({type:'success', icon:'🌟', title:'¡Excelente tasa de ahorro!',
+        text:`Ahorras el ${tasa.toFixed(1)}%. Considera invertir el excedente en certificados de depósito.`});
+    }
+  }
+
+  if(totalExp > 0){
+    const food = cats.find(c => c.name === 'Alimentación');
+    if(food && (food.value / totalExp) > 0.30){
+      tips.push({type:'warning', icon:'🍽️', title:'Gastas mucho en alimentación',
+        text:`El ${((food.value/totalExp)*100).toFixed(0)}% de tus gastos es comida. Compra en el Mercado San Isidro, planea menús y usa PriceSmart.`});
+    }
+    const ocio = cats.find(c => c.name === 'Ocio');
+    if(ocio && y.inc > 0 && (ocio.value / y.inc) > 0.15){
+      tips.push({type:'warning', icon:'🎮', title:'Ocio elevado',
+        text:`Tu ocio (${fmt(ocio.value)}/año) supera el 15% de ingresos. Establece un límite mensual.`});
+    }
+    const deudas = cats.find(c => c.name === 'Deudas');
+    if(deudas && deudas.value > 0){
+      tips.push({type:'warning', icon:'💳', title:'Tienes deudas',
+        text:`Debes ${fmt(deudas.value)}/año. Prioriza las de mayor tasa. Método bola de nieve o avalancha.`});
+    }
+    const ahorro = cats.find(c => c.name === 'Ahorro/Inversión');
+    if(!ahorro || ahorro.value === 0){
+      tips.push({type:'warning', icon:'🏦', title:'No tienes ahorro programado',
+        text:'Registra un gasto de "Ahorro/Inversión" con al menos 10% de tus ingresos. Págate primero a ti.'});
+    }
+  }
+
+  if(state.goals.length === 0){
+    tips.push({type:'info', icon:'🎯', title:'Crea tus metas financieras',
+      text:'Sugerencias: fondo de emergencia (3-6 meses de gastos), viaje a Roatán, enganche de carro.'});
+  } else {
+    const sinFondo = !state.goals.some(g => g.name.toLowerCase().includes('emergencia'));
+    if(sinFondo && y.exp > 0){
+      const mensual = y.exp / 12;
+      tips.push({type:'info', icon:'🛟', title:'Considera un fondo de emergencia',
+        text:`Debería ser ${fmt(mensual*3)} a ${fmt(mensual*6)} (3-6 meses de gastos).`});
+    }
+    state.goals.forEach(g => {
+      const falta = Math.max(0, Number(g.target || 0) - Number(g.saved || 0));
+      const meses = monthsUntil(g.month);
+      if(falta > 0 && meses > 0){
+        const porMes = falta / meses;
+        if(y.bal > 0 && porMes > (y.bal / 12) * 0.5){
+          tips.push({type:'warning', icon:'⏰', title:`Meta "${g.name}" apretada`,
+            text:`Necesitas ${fmt(porMes)}/mes. Es más del 50% de tu capacidad de ahorro actual (${fmt(y.bal/12)}/mes). Considera extender plazo.`});
+        }
+      }
+    });
+  }
+
+  const order = { danger:0, warning:1, success:2, info:3 };
+  tips.sort((a, b) => order[a.type] - order[b.type]);
+  document.getElementById('listaConsejos').innerHTML = tips.map(t => `
+    <div class="tip ${t.type}">
+      <div class="icon">${t.icon}</div>
+      <div><div class="title">${esc(t.title)}</div><div class="text">${t.text}</div></div>
+    </div>
+  `).join('');
+}
+
+function renderConsejosHN(){
+  const base = [
+    {icon:'🏦', title:'Regla 50/30/20', text:'50% necesidades, 30% deseos, 20% ahorro/inversión.'},
+    {icon:'🎁', title:'Aguinaldo y 14vo mes', text:'Recibes 13vo y 14vo mes. Asígnalos a metas, deudas o fondo de emergencia.'},
+    {icon:'📊', title:'Registra TODO', text:'Registra hasta el café de L 30. En 3 meses verás patrones.'},
+    {icon:'💳', title:'Cuidado con las tarjetas', text:'Cobran 24%-60% anual. Paga el total cada mes.'},
+    {icon:'🛡️', title:'Fondo de emergencia', text:'3-6 meses de gastos en cuenta separada.'},
+    {icon:'📈', title:'Ahorro programado', text:'Transferencia automática el día de pago. Lo que no ves, no lo gastas.'},
+    {icon:'🏠', title:'Vivienda', text:'No pagues más del 30% de tus ingresos en alquiler o hipoteca.'},
+    {icon:'🚗', title:'Carro vs transporte', text:'Un carro cuesta L 3,000-5,000/mes. Evalúa si lo necesitas.'},
+    {icon:'💊', title:'Salud preventiva', text:'Chequeos anuales más baratos que tratar enfermedades.'},
+    {icon:'📱', title:'Apps de cupones', text:'Hugo, PedidosYa, Uber Eats. Úsalos solo cuando ya ibas a comprar.'},
+    {icon:'🤝', title:'Compras compartidas', text:'PriceSmart conviene si te organizas con familiares o vecinos.'},
+    {icon:'📚', title:'Educación financiera gratis', text:'CNBS, BCH y bancos ofrecen cursos gratuitos.'}
+  ];
+  document.getElementById('consejosHN').innerHTML = base.map(t => `
+    <div class="tip info">
+      <div class="icon">${t.icon}</div>
+      <div><div class="title">${esc(t.title)}</div><div class="text">${esc(t.text)}</div></div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   RENDER: TIENDAS
+   ========================================================= */
+function renderTiendas(){
+  document.getElementById('listaTiendas').innerHTML = STORES_HN.map(sec => `
+    <div class="store-section">
+      <h4>${sec.icon} ${esc(sec.cat)}</h4>
+      ${sec.stores.map(s => `
+        <div class="store">
+          <div class="icon">${sec.icon}</div>
+          <div><div class="name">${esc(s.name)}</div><div class="tip-text">${esc(s.tip)}</div></div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
 }
 
 /* =========================================================
@@ -975,18 +1457,12 @@ function renderRecordatorios(){
    ========================================================= */
 function renderMeses(){
   const tbody = document.getElementById('tbodyMeses');
-  let acc = 0;
-  const rows = [];
-  for(let m = 0; m < 12; m++){
-    const t = monthTotals(m);
-    acc += t.bal;
-    rows.push({ m, inc: t.inc, exp: t.exp, bal: t.bal, acc });
-  }
+  let acc = 0; const rows = [];
+  for(let m = 0; m < 12; m++){ const t = monthTotals(m); acc += t.bal; rows.push({ m, ...t, acc }); }
   const maxBal = Math.max(...rows.map(r => r.bal));
   const minBal = Math.min(...rows.map(r => r.bal));
   let html = rows.map(r => {
-    const cls = r.bal === maxBal && maxBal > 0 ? 'best'
-              : r.bal === minBal && minBal < 0 ? 'worst' : '';
+    const cls = r.bal === maxBal && maxBal > 0 ? 'best' : r.bal === minBal && minBal < 0 ? 'worst' : '';
     return `
       <tr class="${cls}">
         <td><strong>${MESES[r.m]}</strong></td>
@@ -998,15 +1474,13 @@ function renderMeses(){
     `;
   }).join('');
   const y = yearTotals();
-  html += `
-    <tr style="border-top:2px solid var(--border)">
-      <td><strong>TOTAL</strong></td>
-      <td class="num pos">${fmt(y.inc)}</td>
-      <td class="num neg">${fmt(y.exp)}</td>
-      <td class="num ${y.bal >= 0 ? 'pos' : 'neg'}">${fmt(y.bal)}</td>
-      <td class="num">—</td>
-    </tr>
-  `;
+  html += `<tr style="border-top:2px solid var(--border)">
+    <td><strong>TOTAL</strong></td>
+    <td class="num pos">${fmt(y.inc)}</td>
+    <td class="num neg">${fmt(y.exp)}</td>
+    <td class="num ${y.bal >= 0 ? 'pos' : 'neg'}">${fmt(y.bal)}</td>
+    <td class="num">—</td>
+  </tr>`;
   tbody.innerHTML = html;
 }
 
@@ -1017,12 +1491,30 @@ function render(){
   save();
   renderNotifBanner();
   renderResumen();
+  renderPlanner();
   renderIngresos();
   renderGastos();
   renderMetas();
   renderPermisoBanner();
   renderRecordatorios();
+  renderConsejos();
+  renderConsejosHN();
+  renderTiendas();
   renderMeses();
+}
+
+/* =========================================================
+   POBLAR SELECT DE TIENDAS
+   ========================================================= */
+function populateStoreSelect(sel){
+  const html = `<option value="">¿Dónde? (opcional)</option>` +
+    STORES_HN.map(sec => `
+      <optgroup label="${sec.cat}">
+        ${sec.stores.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}
+      </optgroup>
+    `).join('') +
+    `<option value="Otro">Otro</option>`;
+  sel.innerHTML = html;
 }
 
 /* =========================================================
@@ -1049,9 +1541,7 @@ document.getElementById('formIngreso').addEventListener('submit', e => {
     month: freq === 'mensual' ? 0 : parseInt(f.querySelector('[name=mes]').value),
     cat: f.querySelector('[name=cat]').value
   });
-  f.reset();
-  setupFreqToggle(f);
-  render();
+  f.reset(); setupFreqToggle(f); render();
 });
 
 document.getElementById('formGasto').addEventListener('submit', e => {
@@ -1064,11 +1554,10 @@ document.getElementById('formGasto').addEventListener('submit', e => {
     amount: parseFloat(f.querySelector('[name=monto]').value) || 0,
     freq,
     month: freq === 'mensual' ? 0 : parseInt(f.querySelector('[name=mes]').value),
-    cat: f.querySelector('[name=cat]').value
+    cat: f.querySelector('[name=cat]').value,
+    store: f.querySelector('[name=tienda]').value || ''
   });
-  f.reset();
-  setupFreqToggle(f);
-  render();
+  f.reset(); setupFreqToggle(f); render();
 });
 
 document.getElementById('formMeta').addEventListener('submit', e => {
@@ -1091,7 +1580,7 @@ document.getElementById('formRecordatorio').addEventListener('submit', async e =
   e.preventDefault();
   const f = e.target;
   const dt = f.querySelector('[name=datetime]').value;
-  if(!dt){ alert('Elige una fecha y hora'); return; }
+  if(!dt){ alert('Elige fecha y hora'); return; }
   const reminder = {
     id: uid(),
     name: f.querySelector('[name=nombre]').value.trim(),
@@ -1103,14 +1592,10 @@ document.getElementById('formRecordatorio').addEventListener('submit', async e =
   };
   state.reminders.push(reminder);
   f.reset();
-
-  // Si no hay permiso, pedirlo
   if('Notification' in window && Notification.permission !== 'granted'){
     await pedirPermisoNotificaciones();
   }
   render();
-
-  // Confirmar al usuario
   if(Notification.permission === 'granted'){
     new Notification('✅ Recordatorio guardado', {
       body: `${reminder.name} · ${formatDateTime(reminder.datetime)}`,
@@ -1120,11 +1605,35 @@ document.getElementById('formRecordatorio').addEventListener('submit', async e =
 });
 
 /* =========================================================
-   DELEGACIÓN DE EVENTOS
+   PLANNER: EVENTOS
+   ========================================================= */
+document.getElementById('prevMonth').addEventListener('click', () => {
+  plannerMonth--;
+  if(plannerMonth < 0){ plannerMonth = 11; plannerYear--; }
+  renderPlannerCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+  plannerMonth++;
+  if(plannerMonth > 11){ plannerMonth = 0; plannerYear++; }
+  renderPlannerCalendar();
+});
+
+document.getElementById('todayBtn').addEventListener('click', () => {
+  const now = new Date();
+  plannerMonth = now.getMonth();
+  plannerYear = now.getFullYear();
+  selectedPlannerDate = dayKey(now);
+  renderPlanner();
+});
+
+/* =========================================================
+   DELEGACIÓN: CLICKS GLOBALES
    ========================================================= */
 document.addEventListener('click', e => {
+  // Eliminar items existentes (presupuesto)
   const delBtn = e.target.closest('.del');
-  if(delBtn){
+  if(delBtn && delBtn.dataset.type){
     const id = delBtn.dataset.id;
     const type = delBtn.dataset.type;
     if(type === 'goals'){
@@ -1139,111 +1648,97 @@ document.addEventListener('click', e => {
     render();
     return;
   }
+
+  // Aportar a meta
   const aportarBtn = e.target.closest('.aportar');
   if(aportarBtn){
     const goal = state.goals.find(g => g.id === aportarBtn.dataset.id);
     if(!goal) return;
-    const input = prompt('¿Cuánto quieres aportar a "' + goal.name + '"?', '100');
+    const input = prompt('¿Cuánto aportar a "' + goal.name + '"? (L)', '1000');
     if(input === null) return;
     const amount = parseFloat(input);
-    if(isNaN(amount) || amount <= 0){ alert('Ingresa un monto válido'); return; }
+    if(isNaN(amount) || amount <= 0){ alert('Monto inválido'); return; }
     goal.saved = (Number(goal.saved) || 0) + amount;
     render();
+    return;
+  }
+
+  // ===== PLANNER =====
+  // Click en celda del calendario
+  const cell = e.target.closest('.planner-cell');
+  if(cell){
+    selectedPlannerDate = cell.dataset.key;
+    renderPlanner();
+    return;
+  }
+
+  // Eliminar tarea
+  if(e.target.dataset.delType === 'task'){
+    const data = getDayData(selectedPlannerDate);
+    data.tasks = data.tasks.filter(t => t.id !== e.target.dataset.taskId);
+    save(); renderPlanner();
+    return;
+  }
+
+  // Eliminar evento
+  if(e.target.dataset.delType === 'event'){
+    const data = getDayData(selectedPlannerDate);
+    data.events = data.events.filter(ev => ev.id !== e.target.dataset.eventId);
+    save(); renderPlanner();
+    return;
+  }
+
+  // Botones de hábitos (agua)
+  if(e.target.dataset.habit === 'water'){
+    const data = getDayData(selectedPlannerDate);
+    if(e.target.dataset.action === 'inc') data.habits.water = (data.habits.water || 0) + 1;
+    if(e.target.dataset.action === 'dec') data.habits.water = Math.max(0, (data.habits.water || 0) - 1);
+    save(); renderPlanner();
+    return;
   }
 });
 
 /* =========================================================
-   TABS
+   DELEGACIÓN: SUBMITS DEL PLANNER
    ========================================================= */
-document.querySelectorAll('.tabs button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-  });
-});
-
-/* =========================================================
-   MONEDA
-   ========================================================= */
-document.getElementById('currency').addEventListener('change', e => {
-  state.currency = e.target.value;
-  render();
-});
-
-/* =========================================================
-   EXPORTAR / IMPORTAR / REINICIAR
-   ========================================================= */
-document.getElementById('btnExport').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `presupuesto-${YEAR}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-document.getElementById('fileImport').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const data = JSON.parse(ev.target.result);
-      state = Object.assign({ currency: '$', incomes: [], expenses: [], goals: [], reminders: [] }, data);
-      if(!state.reminders) state.reminders = [];
-      document.getElementById('currency').value = state.currency || '$';
-      render();
-      alert('✅ Presupuesto importado');
-    } catch(err){
-      alert('❌ Error al importar');
-    }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-});
-
-document.getElementById('btnReset').addEventListener('click', () => {
-  if(!confirm('⚠️ Esto borrará todos tus datos. ¿Continuar?')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  state = { currency: '$', incomes: [], expenses: [], goals: [], reminders: [] };
-  seed();
-  document.getElementById('currency').value = state.currency;
-  render();
-});
-
-/* =========================================================
-   ARRANQUE
-   ========================================================= */
-(function init(){
-  const hadData = load();
-  if(!hadData || (state.incomes.length === 0 && state.expenses.length === 0 && state.goals.length === 0)){
-    seed();
+document.addEventListener('submit', e => {
+  if(e.target.id === 'formTask'){
+    e.preventDefault();
+    if(!selectedPlannerDate) return;
+    const text = e.target.querySelector('[name=text]').value.trim();
+    if(!text) return;
+    const data = getDayData(selectedPlannerDate);
+    data.tasks.push({ id: uid(), text, done: false });
+    save(); renderPlanner();
+    return;
   }
-  document.getElementById('currency').value = state.currency || '$';
-  document.getElementById('yearLabel').textContent = YEAR;
-  setupFreqToggle(document.getElementById('formIngreso'));
-  setupFreqToggle(document.getElementById('formGasto'));
-  document.querySelector('#formMeta [name=mes]').innerHTML = monthOptions(11);
-
-  render();
-
-  // Chequear recordatorios cada 30 segundos
-  setInterval(checkReminders, 30000);
-  // Chequear al abrir la app
-  setTimeout(checkReminders, 2000);
-
-  // Registrar Service Worker
-  if('serviceWorker' in navigator){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then(reg => console.log('✅ SW registrado'))
-        .catch(err => console.warn('SW error', err));
-    });
+  if(e.target.id === 'formEvent'){
+    e.preventDefault();
+    if(!selectedPlannerDate) return;
+    const time = e.target.querySelector('[name=time]').value;
+    const title = e.target.querySelector('[name=title]').value.trim();
+    if(!time || !title) return;
+    const data = getDayData(selectedPlannerDate);
+    data.events.push({ id: uid(), time, title });
+    save(); renderPlanner();
+    return;
   }
-})();
-</script>
-</body>
-</html>
+});
+
+/* =========================================================
+   DELEGACIÓN: CHANGES E INPUTS DEL PLANNER
+   ========================================================= */
+document.addEventListener('change', e => {
+  // Checkbox de tarea
+  if(e.target.classList.contains('task-check')){
+    if(!selectedPlannerDate) return;
+    const data = getDayData(selectedPlannerDate);
+    const task = data.tasks.find(t => t.id === e.target.dataset.taskId);
+    if(task){ task.done = e.target.checked; save(); renderPlanner(); }
+    return;
+  }
+  // Checkbox de ejercicio
+  if(e.target.dataset.habit === 'exercise'){
+    if(!selectedPlannerDate) return;
+    const data = getDayData(selectedPlannerDate);
+    data.h
